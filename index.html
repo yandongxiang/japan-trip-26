@@ -544,12 +544,14 @@ const DATA = [
               '私人区域和艺伎禁止拍照，不要追拍。',
               '先斗町、白川南通也在旁边，可以一起走。',
               '热门餐厅要预约，晚上人多。',
-              '怀石晚饭（木乃婦 / 味舌 / 花咲 / 富美家）都要提前预约。'],
+              '怀石晚饭（中村楼 / 木乃婦 / 味舌 / 花咲 / 富美家 / 大力邸）都要提前预约。'],
         food:{kw:'祇园美食',items:[
+          {n:'中村楼',d:'八坂神社内，480 年老铺；午市 6,655/9,680，晚市约 20,000',q:'中村楼 祇園'},
           {n:'京料理 木乃婦',d:'米其林一星；午餐 6,600 起，晚餐 26,000 起；四条站步行 6 分',q:'京料理 木乃婦'},
           {n:'御料理 味舌',d:'祇园怀石；午餐 5,500/8,800，晚餐 10,000–15,000',q:'御料理 味舌'},
           {n:'祇園 花咲',d:'京料理；约 7,000–10,000 日元',q:'祇園 花咲'},
           {n:'富美家',d:'先斗町；约 5,000–7,000 日元',q:'先斗町 富美家'},
+          {n:'大力邸',d:'南禅寺（从祇园坐公交约 15–20 分钟）；和牛乌冬/庭院，午市 3,500–5,000，晚市套餐 10,000–15,000',q:'大力邸 南禅寺',k:'南禅寺 大力邸'},
           {n:'先斗町居酒屋',d:'多家可选，晚上氛围好'},
           {n:'祇园 壹钱洋食',d:'京都风大阪烧，老店'}]}},
       {t:'19:00',n:'御宿野乃 京都七条',kind:'hotel',d:'check-in',lat:34.9893,lng:135.7572,
@@ -1194,7 +1196,7 @@ function openTip(key){
   document.getElementById('mcFood').innerHTML = (t.food ? t.food.items : []).map(f =>
     '<div class="food-item">' +
       '<div class="f-main">' +
-        '<button class="fname" type="button" data-xhs="' + restKw(area, f.n) + '">' + f.n + '</button>' +
+        '<button class="fname" type="button" data-xhs="' + (f.k || restKw(area, f.n)) + '">' + f.n + '</button>' +
         '<span class="fnote">' + f.d + '</span>' +
       '</div>' +
       ((navOff || f.noNav) ? '' : '<a class="f-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">导航 ↗</a>') +
