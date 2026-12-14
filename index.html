@@ -296,20 +296,17 @@
   .must-main{flex:1;min-width:0}
   .must-name{display:block;font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.5}
   .must-note{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin-top:1px}
-  .food-item{display:block;width:100%;padding:10px 2px;border-bottom:1px dashed #DCD4C4}
+  .food-item{display:flex;align-items:center;gap:12px;width:100%;padding:10px 2px;border-bottom:1px dashed #DCD4C4}
   .food-item:hover{background:rgba(255,255,255,.45)}
   .food-item:last-child{border-bottom:0}
-  .f-main{display:flex;flex-direction:column;gap:2px;width:100%}
-  .f-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .f-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
   .fname{background:none;border:0;padding:0;font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.5;color:var(--ink);cursor:pointer;text-align:left}
   .fname:hover{color:var(--accent);text-decoration:underline dotted}
   .fnote{display:block;color:var(--ink-soft);font-size:11.8px;line-height:1.55}
-  .f-nav{font-size:10.5px;font-weight:700;color:var(--vermilion);text-decoration:none;border:1px solid rgba(183,67,44,.4);border-radius:999px;padding:1px 8px;white-space:nowrap;transition:.15s}
-  .f-nav:hover{background:var(--vermilion);color:#F6F1E7;border-color:var(--vermilion)}
-  .snack{display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:default}
-  .snack-main{background:none;border:0;padding:0;font-family:inherit;color:inherit;cursor:pointer;text-align:left;display:block;width:100%}
-  .snack-nav{font-size:10.5px;font-weight:700;color:var(--vermilion);text-decoration:none;border:1px solid rgba(183,67,44,.4);border-radius:999px;padding:1px 8px;white-space:nowrap;transition:.15s}
-  .snack-nav:hover{background:var(--vermilion);color:#F6F1E7;border-color:var(--vermilion)}
+  .f-nav,.snack-nav{flex:0 0 auto;display:inline-flex;align-items:center;font-size:10.5px;font-weight:700;color:var(--ink-soft);text-decoration:none;border:1px solid #D6CEBE;border-radius:999px;padding:3px 9px;white-space:nowrap;background:rgba(255,255,255,.35);transition:.15s}
+  .f-nav:hover,.snack-nav:hover{color:var(--vermilion);border-color:var(--vermilion);background:rgba(183,67,44,.06)}
+  .snack{display:flex;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;cursor:default}
+  .snack-main{flex:1;min-width:0;background:none;border:0;padding:0;font-family:inherit;color:inherit;cursor:pointer;text-align:left;display:block}
   .must-item,.food-item,.snack{border-color:#DCD4C4}
 
   @media(max-width:880px){
@@ -493,7 +490,7 @@ const DATA = [
     ]
   },
   {
-    id:'d3', label:'12/21 · 周一', title:'东京 → 京都：清水寺 → 二三年坂 → 花见小路', color:'#5F6B45',
+    id:'d3', label:'12/21 · 周一', title:'东京 → 京都：东寺弘法市 → 清水寺 → 花见小路', color:'#5F6B45',
     summary:'约 12 小时（含新干线 2h14）',
     items:[
       {t:'07:00',n:'浅草酒店出发',kind:'hotel',d:'退房后出发',lat:35.7112,lng:139.7972},
@@ -503,28 +500,38 @@ const DATA = [
         leg:{icon:'🚄',text:'新干线 Nozomi 07:30 → 09:44',time:'2 小时 14 分'}},
       {t:'10:00',n:'御宿野乃 京都七条',kind:'hotel',d:'寄存行李 10–15 分',note:'15:00 才能入住',lat:34.9893,lng:135.7572,
         leg:{icon:'🚶',text:'京都站步行',time:'10–15 分'}},
-      {t:'10:30',n:'清水寺',kind:'sight',d:'1.5 小时',lat:34.9949,lng:135.7850,
-        leg:{icon:'🚌',text:'巴士 206 京都站 → 清水道 + 步行 10 分',time:'25–30 分'},
+      {t:'10:30',n:'东寺弘法市',kind:'sight',d:'2 小时（含午饭）',lat:34.9803,lng:135.7478,
+        leg:{icon:'🚶',text:'酒店步行到东寺',time:'12–15 分'},
+        tips:['12/21 是「終い弘法」，年内最后一场，8:00–15:00，1000+ 摊位，比平时更热闹。',
+              '从京都站步行约 15 分钟；市巴士「東寺東門前」下车即到。',
+              '古董、古着、杂货、小吃、新年用品都有；现金为主，部分摊可刷卡。',
+              '午饭就在市场屋台解决：焼きそば、たこ焼き、串焼き、甘酒。',
+              '逛完在「東寺東門前」坐 207 路巴士直达清水道，约 25 分钟。'],
+        food:{kw:'东寺弘法市美食',items:[
+          {n:'屋台小吃',d:'焼きそば、たこ焼き、串焼き、お好み焼き',q:'东寺'},
+          {n:'参道摊贩',d:'边走边吃，现金为主',q:'东寺'}]}},
+      {t:'13:00',n:'清水寺',kind:'sight',d:'1.5 小时',lat:34.9949,lng:135.7850,
+        leg:{icon:'🚌',text:'市バス 207 東寺東門前 → 清水道 + 步行 10 分',time:'25–30 分'},
         tips:['6:00–18:00（12 月），门票约 500 日元。',
               '早上人最少，清水舞台拍照不用等人。',
               '12 月红叶基本过了，但胜在人少好逛。',
               '出来顺坡往下就是二年坂、三年坂，石板路穿好走的鞋。',
-              '巴士 206 到「清水道」站，步行约 10 分钟。'],
+              '市バス 207 到「清水道」站，步行约 10 分钟。'],
         food:{kw:'清水寺美食',items:[
           {n:'ひの木',d:'清水寺步行 3 分钟，蛋包饭 + 抹茶冰'},
           {n:'奥丹',d:'汤豆腐老铺，京都味道'},
           {n:'茶寮都路里',d:'抹茶甜品，抹茶控别错过'}]}},
-      {t:'12:10',n:'二三年坂',kind:'sight',d:'2 小时（含午饭）',lat:34.9965,lng:135.7810,
+      {t:'14:30',n:'二三年坂',kind:'sight',d:'1.5 小时',lat:34.9965,lng:135.7810,
         leg:{icon:'🚶',text:'步行',time:'5–10 分'},
         tips:['清水寺出来顺坡往下就是三年坂、二年坂，石板路两边全是小店。',
-              '八ツ橋、抹茶甜品、烤团子沿路都有，边走边吃刚好当午饭。',
+              '八ツ橋、抹茶甜品、烤团子沿路都有，边走边吃当下午茶。',
               '石板路和台阶多，穿好走的鞋；下雨会滑。',
               '下午人最多，想拍空镜要早点。'],
         food:{kw:'二年坂美食',items:[
           {n:'西尾 生八ツ橋',d:'京都名物，现做现吃'},
           {n:'抹茶甜品店',d:'沿路多家，抹茶冰淇淋 / 帕菲'},
           {n:'烤团子',d:'甜酱油味，边走边吃'}]}},
-      {t:'14:20',n:'花见小路',kind:'sight',d:'4 小时（含晚饭）',lat:35.0037,lng:135.7752,
+      {t:'16:20',n:'花见小路',kind:'sight',d:'2.5 小时（含晚饭）',lat:35.0037,lng:135.7752,
         leg:{icon:'🚶',text:'步行',time:'约 20 分'},
         tips:['祇园町屋街道，晚上灯笼亮起最有氛围。',
               '私人区域和艺伎禁止拍照，不要追拍。',
@@ -534,7 +541,7 @@ const DATA = [
           {n:'先斗町居酒屋',d:'多家可选，晚上氛围好'},
           {n:'祇园 壹钱洋食',d:'京都风大阪烧，老店'},
           {n:'怀石料理',d:'想体验正餐的话需提前预约'}]}},
-      {t:'18:30',n:'御宿野乃 京都七条',kind:'hotel',d:'check-in',lat:34.9893,lng:135.7572,
+      {t:'19:00',n:'御宿野乃 京都七条',kind:'hotel',d:'check-in',lat:34.9893,lng:135.7572,
         leg:{icon:'🚃',text:'京阪 祇园四条 → 七条 + 步行',time:'约 10 分'}}
     ]
   },
@@ -827,6 +834,11 @@ const SNACKS = {
     {n:'玉子烧', d:'丸武/山长，现做现吃'},
     {n:'草莓大福', d:'甜品摊，边走边吃'},
     {n:'烤海鲜串', d:'扇贝、海胆，场外市场常见'}
+  ],
+  '东寺弘法市美食': [
+    {n:'甘酒', d:'热饮，冬天暖手', q:'东寺'},
+    {n:'団子', d:'甜酱油 / 红豆，边走边吃', q:'东寺'},
+    {n:'烤鱿鱼', d:'屋台常见，现烤', q:'东寺'}
   ]
 };
 
@@ -878,6 +890,12 @@ const MUST = {
     {n:'先斗町', d:'窄巷居酒屋，晚饭好去处'},
     {n:'白川南通', d:'樱花 / 柳树小河，人少'},
     {n:'八坂神社', d:'就在旁边，顺路参拜'}
+  ],
+  '东寺弘法市': [
+    {n:'五重塔', d:'日本最高木塔，国宝'},
+    {n:'弘法市摊位', d:'古董、古着、杂货、新年用品'},
+    {n:'屋台小吃（午饭）', d:'焼きそば、たこ焼き、串焼き、甘酒'},
+    {n:'东寺御守 / 朱印', d:'境内授与所'}
   ],
   '宇治 · 抹茶与午饭': [
     {n:'中村藤吉本店', d:'抹茶甜品、抹茶荞麦面'},
@@ -1140,12 +1158,10 @@ function openTip(key){
   document.getElementById('mcFood').innerHTML = (t.food ? t.food.items : []).map(f =>
     '<div class="food-item">' +
       '<div class="f-main">' +
-        '<div class="f-head">' +
-          '<button class="fname" type="button" data-xhs="' + restKw(area, f.n) + '">' + f.n + '</button>' +
-          '<a class="f-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">导航 ↗</a>' +
-        '</div>' +
+        '<button class="fname" type="button" data-xhs="' + restKw(area, f.n) + '">' + f.n + '</button>' +
         '<span class="fnote">' + f.d + '</span>' +
       '</div>' +
+      '<a class="f-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">导航 ↗</a>' +
     '</div>'
   ).join('');
   const snacks = (t.food && SNACKS[t.food.kw]) ? SNACKS[t.food.kw] : [];
