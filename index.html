@@ -288,6 +288,30 @@
   .mc-actions .xhs-web{font-size:11px}
   .mc-foot{margin-top:22px;padding-top:12px;border-top:1px dashed #DCD4C4;font-size:10.5px}
 
+  /* ---------- must & nav ---------- */
+  .must-list{display:flex;flex-direction:column}
+  .must-item{display:flex;gap:11px;align-items:baseline;padding:9px 2px;border-bottom:1px dashed #DCD4C4}
+  .must-item:last-child{border-bottom:0}
+  .must-num{flex:0 0 auto;font-family:var(--serif);font-weight:700;font-size:12.5px;color:var(--accent);min-width:17px;font-variant-numeric:tabular-nums}
+  .must-main{flex:1;min-width:0}
+  .must-name{display:block;font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.5}
+  .must-note{display:block;font-size:11.5px;color:var(--ink-soft);line-height:1.5;margin-top:1px}
+  .food-item{display:block;width:100%;padding:10px 2px;border-bottom:1px dashed #DCD4C4}
+  .food-item:hover{background:rgba(255,255,255,.45)}
+  .food-item:last-child{border-bottom:0}
+  .f-main{display:flex;flex-direction:column;gap:2px;width:100%}
+  .f-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}
+  .fname{background:none;border:0;padding:0;font-family:var(--serif);font-weight:700;font-size:13.5px;line-height:1.5;color:var(--ink);cursor:pointer;text-align:left}
+  .fname:hover{color:var(--accent);text-decoration:underline dotted}
+  .fnote{display:block;color:var(--ink-soft);font-size:11.8px;line-height:1.55}
+  .f-nav{font-size:10.5px;font-weight:700;color:var(--vermilion);text-decoration:none;border:1px solid rgba(183,67,44,.4);border-radius:999px;padding:1px 8px;white-space:nowrap;transition:.15s}
+  .f-nav:hover{background:var(--vermilion);color:#F6F1E7;border-color:var(--vermilion)}
+  .snack{display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:default}
+  .snack-main{background:none;border:0;padding:0;font-family:inherit;color:inherit;cursor:pointer;text-align:left;display:block;width:100%}
+  .snack-nav{font-size:10.5px;font-weight:700;color:var(--vermilion);text-decoration:none;border:1px solid rgba(183,67,44,.4);border-radius:999px;padding:1px 8px;white-space:nowrap;transition:.15s}
+  .snack-nav:hover{background:var(--vermilion);color:#F6F1E7;border-color:var(--vermilion)}
+  .must-item,.food-item,.snack{border-color:#DCD4C4}
+
   @media(max-width:880px){
     .cover{grid-template-columns:1fr;padding:96px 22px 46px;min-height:auto;gap:0}
     .cover-title{font-size:clamp(70px,22vw,120px)}
@@ -377,11 +401,14 @@
       </div>
     </div>
     <div class="mc-sub" id="mcSub"></div>
+    <section><h4>最推荐</h4><div id="mcMust" class="must-list"></div></section>
     <section><h4>怎么玩</h4><ul id="mcTips"></ul></section>
     <section><h4>附近吃什么<button class="h-more" id="mcMore" type="button">小红书看更多 ↗</button></h4>
-      <p class="food-hint">点店名 → 在小红书搜这一家</p>
+      <p class="food-hint">点店名 → 小红书搜这家 · 点「导航」→ Google Maps</p>
       <div id="mcFood"></div></section>
-    <section><h4>推荐小吃 · 小吃店</h4><div id="mcSnacks" class="snack-grid"></div></section>
+    <section><h4>推荐小吃 · 小吃店</h4>
+      <p class="food-hint">点卡片 → 小红书搜 · 点「导航」→ Google Maps</p>
+      <div id="mcSnacks" class="snack-grid"></div></section>
     <div class="mc-actions">
       <button class="xhs-copy" id="mcCopy" type="button">复制关键词</button>
       <a class="xhs-web" id="mcXhsWeb">网页版打开 ↗</a>
@@ -435,7 +462,8 @@ const DATA = [
               '场内批发市场已搬到丰洲，这里逛的是场外市场。',
               '边走边吃，垃圾自己带走；很多店只收现金。'],
         food:{kw:'筑地美食',items:[
-          {n:'寿司大 / 大和寿司',d:'排队名店，早点去'},
+          {n:'寿司大',d:'排队名店，早点去'},
+          {n:'大和寿司',d:'另一家排队名店，二选一'},
           {n:'玉子烧 丸武',d:'现做玉子烧，边走边吃'},
           {n:'海鲜丼',d:'场外市场多家，价格透明'},
           {n:'草莓大福',d:'甜品收尾'}]}},
@@ -544,7 +572,7 @@ const DATA = [
               '地铁「大阪港」站步行约 5 分钟。'],
         food:{kw:'海游馆附近美食',items:[
           {n:'天保山 Market Place',d:'美食广场，选择多'},
-          {n:'自由轩',d:'难波咖喱老铺，顺路可去'}]}},
+          {n:'自由轩',d:'难波咖喱老铺，顺路可去',q:'难波 自由轩',m:'transit'}]}},
       {t:'17:00',n:'环球港酒店',kind:'hotel',d:'check-in',lat:34.6677,lng:135.4376,
         leg:{icon:'🚃',text:'原路返回',time:'25–30 分'}}
     ]
@@ -594,8 +622,10 @@ const DATA = [
               '章鱼烧刚出锅先等 30 秒再吃，里面很烫。',
               '和心斋桥步行相连。'],
         food:{kw:'道顿堀美食',items:[
-          {n:'本家大たこ / わなか',d:'章鱼烧，酱汁 + 柴鱼最经典'},
-          {n:'千房 / 美津の',d:'大阪烧，老铺'},
+          {n:'本家大たこ',d:'章鱼烧，酱汁 + 柴鱼最经典'},
+          {n:'わなか',d:'章鱼烧，外酥内软'},
+          {n:'千房',d:'大阪烧，道顿堀本店'},
+          {n:'美津の',d:'大阪烧，老铺'},
           {n:'串かつだるま',d:'串炸，万物皆可炸'},
           {n:'かに道楽',d:'蟹，招牌大螃蟹'}]}},
       {t:'14:00',n:'心斋桥',kind:'sight',d:'逛街 + 晚饭（到 19:00）',lat:34.6723,lng:135.5003,
@@ -681,6 +711,16 @@ function snackKw(area, name){
 function gmaps(lat, lng, mode){
   return 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng +
          '&travelmode=' + (mode || 'transit');
+}
+function gmapsQuery(q, mode){
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q) +
+         '&travelmode=' + (mode || 'walking');
+}
+function navQuery(area, name){
+  var clean = name.replace(/（.*?）/g,'').replace(/\(.*?\)/g,'').replace(/\/.*$/,'').trim();
+  if (!area) return clean;
+  if (clean.indexOf(area) !== -1) return clean;
+  return area + ' ' + clean;
 }
 
 /* ---------- nav ---------- */
@@ -789,6 +829,112 @@ const SNACKS = {
     {n:'烤海鲜串', d:'扇贝、海胆，场外市场常见'}
   ]
 };
+
+const MUST = {
+  '银座': [
+    {n:'和光钟楼 + 中央通', d:'银座地标，整点报时；周末下午是步行街'},
+    {n:'Ginza Six 屋顶花园', d:'免费的空中花园，逛完百货上去'},
+    {n:'三越 / 松屋 百货', d:'退税和伴手礼集中'},
+    {n:'冬季灯饰', d:'11 月中–12 月，中央通一路亮到晚上'}
+  ],
+  '东京晴空塔': [
+    {n:'350m 天望甲板', d:'主展望台，夜景首选'},
+    {n:'450m 天望回廊', d:'加购，天气好再上'},
+    {n:'Solamachi 3F 美食街', d:'塔下吃饭、买伴手礼'},
+    {n:'隅田川沿岸', d:'塔下拍晴空塔全景'}
+  ],
+  '筑地场外市场': [
+    {n:'寿司 / 海鲜丼 当早饭', d:'寿司大、大和寿司最有名，早点排队'},
+    {n:'玉子烧（丸武 / 山长）', d:'现做现吃'},
+    {n:'草莓大福', d:'边走边吃的甜品'},
+    {n:'刀具老铺（有次 / 正本）', d:'筑地特色，可刻字'}
+  ],
+  '秋叶原': [
+    {n:'手办 / 扭蛋', d:'Mandarake、Surugaya、Animate'},
+    {n:'电器 / 耳机', d:'Yodobashi、Bic Camera，可退税'},
+    {n:'女仆咖啡', d:'@home café 等，初体验选明码标价的'},
+    {n:'傍晚霓虹', d:'天黑后站前最好拍'}
+  ],
+  '涩谷': [
+    {n:'十字路口俯瞰', d:'Shibuya Sky 或路口旁咖啡馆'},
+    {n:'Shibuya Sky 日落', d:'提前订指定时间票，12 月日落约 16:30'},
+    {n:'八公像 + 宫下公园', d:'顺路打卡'},
+    {n:'109 / PARCO', d:'逛街'}
+  ],
+  '清水寺': [
+    {n:'清水舞台', d:'本堂前的木舞台，标志性机位'},
+    {n:'音羽瀑布', d:'三道水选一道喝'},
+    {n:'地主神社', d:'结缘神社，就在本堂旁'},
+    {n:'御守', d:'本堂授与所，限定款'}
+  ],
+  '二三年坂': [
+    {n:'三年坂、二年坂石板路', d:'清水寺下来顺坡走'},
+    {n:'生八ツ橋', d:'西尾 / 聖護院，现做现吃'},
+    {n:'抹茶甜品', d:'沿路多家，抹茶冰淇淋 / 帕菲'},
+    {n:'京扇子 / 小物', d:'石板路两边小店'}
+  ],
+  '花见小路': [
+    {n:'花见小路町屋街道', d:'晚上灯笼亮起最有氛围'},
+    {n:'先斗町', d:'窄巷居酒屋，晚饭好去处'},
+    {n:'白川南通', d:'樱花 / 柳树小河，人少'},
+    {n:'八坂神社', d:'就在旁边，顺路参拜'}
+  ],
+  '宇治 · 抹茶与午饭': [
+    {n:'中村藤吉本店', d:'抹茶甜品、抹茶荞麦面'},
+    {n:'平等院表参道', d:'抹茶老铺一条街'},
+    {n:'宇治桥', d:'抹茶之乡的地标'},
+    {n:'平等院', d:'想进要再加 1 小时'}
+  ],
+  '海游馆': [
+    {n:'鲸鲨主水槽', d:'海游馆招牌，8 楼螺旋往下'},
+    {n:'水母馆', d:'灯光很出片'},
+    {n:'企鹅 / 海豹', d:'互动区'},
+    {n:'天保山摩天轮', d:'隔壁，顺路坐'}
+  ],
+  '日本环球影城 USJ': [
+    {n:'超级任天堂世界', d:'Mario Kart、耀西，进门先抢区域券'},
+    {n:'哈利波特园区', d:'禁忌之旅、黄油啤酒'},
+    {n:'好莱坞美梦 / 飞天翼龙', d:'过山车'},
+    {n:'圣诞灯光秀', d:'晚上 Joy of Lights，别提前走'}
+  ],
+  '大阪城': [
+    {n:'天守阁', d:'顶层展望，馆内是博物馆'},
+    {n:'大阪城公园', d:'护城河和城墙，拍照好'},
+    {n:'西之丸庭园', d:'另收费，樱花季才值得'},
+    {n:'天守阁正面机位', d:'公园内留影'}
+  ],
+  '道顿堀': [
+    {n:'格力高招牌', d:'道顿堀地标，晚上最亮'},
+    {n:'章鱼烧', d:'わなか、本家大たこ'},
+    {n:'大阪烧', d:'千房、美津の'},
+    {n:'道顿堀游船', d:'运河上看灯牌'}
+  ],
+  '心斋桥': [
+    {n:'心斋桥筋商店街', d:'有顶棚，雨天也能逛'},
+    {n:'药妆', d:'药妆店密集，可退税'},
+    {n:'美国村', d:'古着、咖啡'},
+    {n:'格力高 / 道顿堀', d:'步行相连'}
+  ],
+  '舞子站': [
+    {n:'明石海峡大桥', d:'舞子公园海边看大桥'},
+    {n:'舞子海上プロムナード', d:'桥上散步道，约 300 日元'},
+    {n:'舞子公园', d:'松林和海风'},
+    {n:'海景电车', d:'须磨～舞子靠海，坐左边'}
+  ],
+  '神户三宫': [
+    {n:'神户牛午市', d:'中午套餐比晚上划算'},
+    {n:'北野异人馆', d:'要再坐车，半天不够就二选一'},
+    {n:'南京町', d:'神户中华街'},
+    {n:'三宫地下街', d:'逛街'}
+  ],
+  '梅田': [
+    {n:'梅田蓝天大厦空中庭园', d:'看夜景，需门票'},
+    {n:'Grand Front / Lucua', d:'百货'},
+    {n:'新梅田食道街', d:'居酒屋和小吃'},
+    {n:'阪急百货地下', d:'甜点伴手礼'}
+  ]
+};
+
 
 
 
@@ -983,16 +1129,33 @@ function openTip(key){
   document.getElementById('mcName').textContent = t.name;
   document.getElementById('mcSub').textContent = t.d || '';
   document.getElementById('mcTips').innerHTML = t.tips.map(x => '<li>' + x + '</li>').join('');
+  const must = MUST[t.name] || [];
+  const mu = document.getElementById('mcMust');
+  mu.innerHTML = must.map((m, i) =>
+    '<div class="must-item"><span class="must-num">' + String(i + 1).padStart(2, '0') + '</span>' +
+    '<span class="must-main"><span class="must-name">' + m.n + '</span><span class="must-note">' + m.d + '</span></span></div>'
+  ).join('');
+  mu.parentElement.style.display = must.length ? '' : 'none';
   const area = t.food ? areaOf(t.food.kw) : '';
   document.getElementById('mcFood').innerHTML = (t.food ? t.food.items : []).map(f =>
-    '<button class="food-item" type="button" data-xhs="' + restKw(area, f.n) + '">' +
-    '<span class="f-main"><span class="fname">' + f.n + '</span><span class="fnote">' + f.d + '</span></span></button>'
+    '<div class="food-item">' +
+      '<div class="f-main">' +
+        '<div class="f-head">' +
+          '<button class="fname" type="button" data-xhs="' + restKw(area, f.n) + '">' + f.n + '</button>' +
+          '<a class="f-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">导航 ↗</a>' +
+        '</div>' +
+        '<span class="fnote">' + f.d + '</span>' +
+      '</div>' +
+    '</div>'
   ).join('');
   const snacks = (t.food && SNACKS[t.food.kw]) ? SNACKS[t.food.kw] : [];
   const sn = document.getElementById('mcSnacks');
   sn.innerHTML = snacks.map(f =>
-    '<button class="snack" type="button" data-xhs="' + snackKw(area, f.n) + '">' +
-    '<b>' + f.n + '</b><i>' + f.d + '</i></button>'
+    '<div class="snack">' +
+      '<button class="snack-main" type="button" data-xhs="' + snackKw(area, f.n) + '">' +
+      '<b>' + f.n + '</b><i>' + f.d + '</i></button>' +
+      '<a class="snack-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">导航 ↗</a>' +
+    '</div>'
   ).join('');
   sn.parentElement.style.display = snacks.length ? 'block' : 'none';
   const more = document.getElementById('mcMore');
