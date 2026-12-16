@@ -401,10 +401,10 @@
     <section><h4>最推荐</h4><div id="mcMust" class="must-list"></div></section>
     <section><h4>怎么玩</h4><ul id="mcTips"></ul></section>
     <section><h4>附近吃什么<button class="h-more" id="mcMore" type="button">小红书看更多 ↗</button></h4>
-      <p class="food-hint" id="mcFoodHint">点店名 → 小红书搜这家 · 点「导航」→ Google Maps</p>
+      <p class="food-hint" id="mcFoodHint">点店名 → 小红书搜这家 · 点「地图」→ Google Maps 店铺页</p>
       <div id="mcFood"></div></section>
     <section><h4>推荐小吃 · 小吃店</h4>
-      <p class="food-hint" id="mcSnackHint">点卡片 → 小红书搜 · 点「导航」→ Google Maps</p>
+      <p class="food-hint" id="mcSnackHint">点卡片 → 小红书搜 · 点「地图」→ Google Maps 店铺页</p>
       <div id="mcSnacks" class="snack-grid"></div></section>
     <div class="mc-actions">
       <button class="xhs-copy" id="mcCopy" type="button">复制关键词</button>
@@ -748,8 +748,7 @@ function gmaps(lat, lng, mode){
          '&travelmode=' + (mode || 'transit');
 }
 function gmapsQuery(q, mode){
-  return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q) +
-         '&travelmode=' + (mode || 'walking');
+  return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q) + '&hl=zh-CN';
 }
 function navQuery(area, name){
   var clean = name.replace(/（.*?）/g,'').replace(/\(.*?\)/g,'').replace(/\/.*$/,'').trim();
@@ -1188,8 +1187,8 @@ function openTip(key){
   ).join('');
   mu.parentElement.style.display = must.length ? '' : 'none';
   const navOff = !!(t.food && t.food.noNav);
-  document.getElementById('mcFoodHint').textContent = navOff ? '点店名 → 小红书搜这家' : '点店名 → 小红书搜这家 · 点「导航」→ Google Maps';
-  document.getElementById('mcSnackHint').textContent = navOff ? '点卡片 → 小红书搜' : '点卡片 → 小红书搜 · 点「导航」→ Google Maps';
+  document.getElementById('mcFoodHint').textContent = navOff ? '点店名 → 小红书搜这家' : '点店名 → 小红书搜这家 · 点「地图」→ Google Maps 店铺页';
+  document.getElementById('mcSnackHint').textContent = navOff ? '点卡片 → 小红书搜' : '点卡片 → 小红书搜 · 点「地图」→ Google Maps 店铺页';
   const area = t.food ? areaOf(t.food.kw) : '';
   document.getElementById('mcFood').innerHTML = (t.food ? t.food.items : []).map(f =>
     '<div class="food-item">' +
@@ -1197,7 +1196,7 @@ function openTip(key){
         '<button class="fname" type="button" data-xhs="' + (f.k || restKw(area, f.n)) + '">' + f.n + '</button>' +
         '<span class="fnote">' + f.d + '</span>' +
       '</div>' +
-      ((navOff || f.noNav) ? '' : '<a class="f-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">导航 ↗</a>') +
+      ((navOff || f.noNav) ? '' : '<a class="f-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">地图 ↗</a>') +
     '</div>'
   ).join('');
   const snacks = (t.food && SNACKS[t.food.kw]) ? SNACKS[t.food.kw] : [];
@@ -1206,7 +1205,7 @@ function openTip(key){
     '<div class="snack">' +
       '<button class="snack-main" type="button" data-xhs="' + snackKw(area, f.n) + '">' +
       '<b>' + f.n + '</b><i>' + f.d + '</i></button>' +
-      ((navOff || f.noNav) ? '' : '<a class="snack-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">导航 ↗</a>') +
+      ((navOff || f.noNav) ? '' : '<a class="snack-nav" href="' + gmapsQuery(f.q || navQuery(area, f.n), f.m) + '">地图 ↗</a>') +
     '</div>'
   ).join('');
   sn.parentElement.style.display = snacks.length ? 'block' : 'none';
